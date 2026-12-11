@@ -1,0 +1,23 @@
+ANDROID BUILD QUICK START
+
+This archive includes an Android build workflow at .github/workflows/android.yml.
+It creates the Capacitor Android project and builds a debug APK using GitHub Actions.
+
+Local requirements: Node.js 20+, Java 17+, Android SDK + Android Studio.
+
+Local commands:
+npm install
+npx cap add android
+npx cap sync android
+npx cap open android
+
+In Android Studio: Build > Build Bundle(s) / APK(s) > Build APK(s).
+Debug APK output: android/app/build/outputs/apk/debug/app-debug.apk
+
+GitHub Actions:
+1. Upload/push the extracted project to a GitHub repository (keep www/, package.json, capacitor.config.ts, and .github/).
+2. Open Actions > Build WALLET HUNTER AI APK.
+3. Run workflow manually or push to main/android-apk.
+4. Download artifact WALLET-HUNTER-AI-debug-APK from the successful run.
+
+The ZIP contains source and an APK build workflow, not a prebuilt APK. No signing keystore is included; the generated debug APK is for testing.

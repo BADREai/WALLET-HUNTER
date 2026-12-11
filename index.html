@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1720"><meta name="description" content="WALLET HUNTER AI multi-chain public blockchain analytics">
+<title>WALLET HUNTER AI v2.0</title>
+<style>
+:root{--bg:#0b1720;--panel:#12232e;--panel2:#182e3a;--line:#294451;--txt:#e9f2f5;--muted:#9bb0ba;--green:#54e0b5;--amber:#ffd27a;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#173744 0,transparent 34%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,Tahoma,sans-serif}
+.wrap{max-width:780px;margin:auto;padding:16px 13px 42px}.head{display:flex;align-items:center;gap:12px;margin:8px 0 18px}.logo{width:48px;height:48px;border-radius:15px;background:#193c43;display:grid;place-items:center;color:var(--green);font-size:25px}.brand{font-weight:850;letter-spacing:.7px}.sub,.muted{color:var(--muted);font-size:12px}.pill{margin-inline-start:auto;border:1px solid #41645d;color:var(--green);border-radius:30px;padding:6px 10px;font-size:11px}
+.hero{background:linear-gradient(130deg,#163b43,#142633);border:1px solid #31535a;border-radius:20px;padding:19px;margin-bottom:14px}.hero small{color:var(--green);font-weight:700;letter-spacing:1px}.hero h1{font-size:26px;margin:8px 0}.hero p{color:#bfd0d5;margin:0;line-height:1.7}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}.tabs button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:12px 5px;border-radius:12px;font-weight:700}.tabs button.active{background:#1b4145;border-color:#4a8b7d;color:var(--green)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0}.card h2{font-size:17px;margin:0 0 12px}.label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}
+input,select,textarea{width:100%;background:#09151d;border:1px solid var(--line);border-radius:11px;color:var(--txt);padding:13px;font:inherit;direction:ltr;text-align:left}textarea{resize:vertical;min-height:105px}
+button.primary{width:100%;border:0;border-radius:12px;padding:14px;background:var(--green);color:#06221d;font-weight:800;font-size:15px;margin-top:12px}button:disabled{opacity:.5}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:var(--panel2);border-radius:12px;padding:12px;min-width:0}.stat small{color:var(--muted);display:block;font-size:11px}.stat strong{display:block;margin-top:6px;font-size:17px;overflow-wrap:anywhere}
+.notice{padding:12px;border-radius:12px;background:#1c3039;color:#bfd0d5;font-size:12px;line-height:1.7}.status{margin-top:12px;color:var(--amber);font-size:13px;line-height:1.7}.hidden{display:none!important}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.resultrow{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.resultrow strong{display:block;direction:ltr;text-align:left;font-size:12px}.resultrow small{display:block;color:var(--muted);margin-top:5px;line-height:1.7}.resultrow a,.link{color:var(--green);font-size:12px}
+.foot{text-align:center;color:var(--muted);font-size:11px;margin:22px 0}.chain{display:inline-block;padding:4px 8px;border:1px solid var(--line);border-radius:20px;color:var(--green);font-size:11px;margin-inline-start:5px}
+</style>
+</head>
+<body><main class="wrap">
+<header class="head"><div class="logo">⌁</div><div><div class="brand">WALLET HUNTER AI</div><div class="sub">MULTI-CHAIN INTELLIGENCE · v2.0</div></div><span class="pill">BETA 2.0</span></header>
+<section class="hero"><small>BITCOIN · ETHEREUM · USDT</small><h1>منصة تحليل متعددة الشبكات</h1><p>فحص عناوين عامة، قراءة الأرصدة الظاهرة على السلسلة، ومراقبة النشاط. لا تتطلب مفاتيح خاصة أو عبارات استرداد.</p></section>
+<nav class="tabs"><button class="active" data-tab="analyze">تحليل المحفظة</button><button data-tab="dormant">فاحص الخمول</button><button data-tab="about">المصادر والأمان</button></nav>
+<section id="analyze" class="page">
+<div class="card"><h2>🔎 تحليل عنوان عام</h2><label class="label" for="network">الشبكة / الأصل</label><select id="network"><option value="btc">Bitcoin (BTC)</option><option value="eth">Ethereum (ETH)</option><option value="usdt">USDT على Ethereum (ERC-20)</option></select><label class="label" for="address">عنوان عام فقط</label><input id="address" placeholder="BTC: bc1... / ETH: 0x..." autocomplete="off" spellcheck="false"><button id="analyzeBtn" class="primary">تحليل العنوان</button><div id="status" class="status">اختر الشبكة وأدخل عنواناً عاماً.</div></div>
+<div id="result" class="card hidden"><h2>نتيجة التحليل</h2><div class="stats"><div class="stat"><small>الرصيد الحالي</small><strong id="balance">—</strong></div><div class="stat"><small>عدد المعاملات / nonce</small><strong id="txcount">—</strong></div><div class="stat"><small>آخر نشاط معروف</small><strong id="last">—</strong></div><div class="stat"><small>إجمالي الوارد / الصادر</small><strong id="flow">—</strong></div></div><p id="extra" class="notice" style="margin-top:10px"></p><p><a id="explorer" class="link" target="_blank" rel="noopener">فتح في مستكشف الشبكة ↗</a></p></div>
+</section>
+<section id="dormant" class="page hidden">
+<div class="card"><h2>🕰️ فاحص العناوين الخاملة</h2><p class="muted">أدخل قائمة عناوين عامة من الشبكة المختارة. هذا فاحص لقائمة محددة، وليس مسحاً شاملاً لكل عناوين البلوكشين.</p>
+<label class="label" for="dormantNetwork">الشبكة</label><select id="dormantNetwork"><option value="btc">Bitcoin</option><option value="eth">Ethereum</option></select>
+<label class="label" for="addresses">عنوان واحد في كل سطر (حتى 20)</label><textarea id="addresses" placeholder="أدخل عناوين عامة فقط"></textarea>
+<label class="label" for="threshold">حد الخمول</label><select id="threshold"><option value="365">سنة</option><option value="1095" selected>3 سنوات</option><option value="1825">5 سنوات</option><option value="3650">10 سنوات</option></select>
+<button id="scanBtn" class="primary">فحص القائمة</button><div id="scanStatus" class="status">لن يتم استخدام مفاتيح خاصة.</div></div>
+<div id="scanResult" class="card hidden"><h2>نتائج الفحص</h2><div id="scanSummary" class="notice"></div><div id="scanRows"></div><button id="csvBtn" class="primary">تصدير CSV</button></div>
+</section>
+<section id="about" class="page hidden">
+<div class="card"><h2>مصادر البيانات</h2><p><b>Bitcoin:</b> Mempool.space API (بيانات العناوين، الإحصاءات، المعاملات).</p><p><b>Ethereum:</b> PublicNode JSON-RPC لقراءة الرصيد وnonce، وBlockscout لآخر معاملة ظاهرة.</p><p><b>USDT:</b> عقد Tether ERC-20 الرسمي على Ethereum، قراءة balanceOf فقط.</p></div>
+<div class="notice"><b>الأمان والحدود</b><br>• أدخل عناوين عامة فقط. لا تدخل seed phrase أو private key أو ملفات wallet.<br>• لا ينفذ التطبيق تحويلات ولا يوقع معاملات.<br>• بيانات آخر نشاط قد تكون محدودة بواجهات API المتاحة؛ وnonce في Ethereum ليس عدد كل التحويلات الواردة.<br>• الخمول لا يثبت أن المحفظة مهجورة أو أن صاحبها فقد المفتاح.<br>• USDT هنا يعني USDT على Ethereum فقط، وليس TRON أو شبكات أخرى.</div>
+</section>
+<footer class="foot">WALLET HUNTER AI v2.0 · أداة تحليل عامة للبلوكشين · لا تمنح صلاحية التحكم بالمحافظ</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));}));
+const BTC='https://mempool.space/api', RPC='https://ethereum-rpc.publicnode.com', BLOCKSCOUT='https://eth.blockscout.com/api/v2';
+const USDT='0xdAC17F958D2ee523a2206206994597C13D831ec7';
+const sats=n=>(Number(n||0)/1e8).toFixed(8)+' BTC';
+const eth=n=>(Number(BigInt(n||'0'))/1e18).toFixed(8)+' ETH';
+const shortDate=t=>t?new Date(Number(t)*1000).toLocaleString():'غير متاح';
+function validEth(a){return /^0x[a-fA-F0-9]{40}$/.test(a)}
+function validBtc(a){return /^(1[1-9A-HJ-NP-Za-km-z]{25,34}|3[1-9A-HJ-NP-Za-km-z]{25,34}|bc1[ac-hj-np-z02-9]{11,87})$/i.test(a)}
+async function rpc(method,params){const r=await fetch(RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});if(!r.ok)throw Error('RPC HTTP '+r.status);const j=await r.json();if(j.error)throw Error(j.error.message||'RPC error');return j.result}
+async function analyze(a,net){
+ $('result').classList.add('hidden');$('status').textContent='جارٍ الاتصال بمصادر البيانات…';
+ try{
+  let bal='—',count='—',last='غير متاح',flow='غير متاح',extra='',url='';
+  if(net==='btc'){
+   if(!validBtc(a))throw Error('صيغة عنوان Bitcoin غير صحيحة');
+   const [info,txs]=await Promise.all([fetch(BTC+'/address/'+encodeURIComponent(a)).then(r=>{if(!r.ok)throw Error('تعذر جلب بيانات Bitcoin');return r.json()}),fetch(BTC+'/address/'+encodeURIComponent(a)+'/txs/chain').then(r=>{if(!r.ok)throw Error('تعذر جلب سجل المعاملات');return r.json()})]);
+   const c=info.chain_stats||{},m=info.mempool_stats||{},received=Number(c.funded_txo_sum||0)+Number(m.funded_txo_sum||0),spent=Number(c.spent_txo_sum||0)+Number(m.spent_txo_sum||0);
+   bal=sats(received-spent);count=String(Number(c.tx_count||0)+Number(m.tx_count||0));const tx=txs.find(t=>t.status?.confirmed&&t.status.block_time);last=tx?shortDate(tx.status.block_time):'لا توجد معاملة مؤكدة ظاهرة';flow='وارد '+sats(received)+' / صادر '+sats(spent);extra='إحصاءات Bitcoin تشمل UTXO والبيانات المتاحة من واجهة Mempool.';url='https://mempool.space/address/'+a;
+  }else{
+   if(!validEth(a))throw Error('يجب إدخال عنوان Ethereum بصيغة 0x متبوعاً بـ 40 خانة hex');
+   const nonce=await rpc('eth_getTransactionCount',[a,'latest']);count=parseInt(nonce,16).toLocaleString();
+   if(net==='eth'){const wei=await rpc('eth_getBalance',[a,'latest']);bal=eth(wei);extra='nonce يعكس عدد معاملات الإرسال الصادرة الموقعة من العنوان، وليس عدد كل التحويلات الواردة.';}
+   else{
+    const data='0x70a08231'+a.slice(2).toLowerCase().padStart(64,'0');const raw=await rpc('eth_call',[{to:USDT,data},'latest']);const amount=BigInt(raw||'0');bal=(Number(amount)/1e6).toLocaleString('en-US',{maximumFractionDigits:6})+' USDT';extra='الرصيد المقروء هو USDT على شبكة Ethereum (ERC-20) فقط.';
+   }
+   try{const r=await fetch(BLOCKSCOUT+'/addresses/'+a+'/transactions');if(r.ok){const j=await r.json();const tx=j.items?.[0];if(tx?.timestamp)last=new Date(tx.timestamp).toLocaleString();}}catch(_){}
+   flow='تاريخ الوارد/الصادر التفصيلي غير متاح في مصدر القراءة الحالي';url='https://eth.blockscout.com/address/'+a;
+  }
+  $('balance').textContent=bal;$('txcount').textContent=count;$('last').textContent=last;$('flow').textContent=flow;$('extra').textContent=extra;$('explorer').href=url;$('result').classList.remove('hidden');$('status').textContent='اكتمل التحليل من مصدر بيانات عام.';
+ }catch(e){$('status').textContent='تعذر التحليل: '+e.message+'. تحقق من العنوان والاتصال ثم أعد المحاولة.';}
+}
+$('analyzeBtn').addEventListener('click',()=>analyze($('address').value.trim(),$('network').value));
+let scanned=[];
+$('scanBtn').addEventListener('click',async()=>{
+ const net=$('dormantNetwork').value,arr=[...new Set($('addresses').value.split(/\s+/).map(x=>x.trim()).filter(Boolean))],threshold=Number($('threshold').value);
+ $('scanResult').classList.add('hidden');scanned=[];
+ if(!arr.length){$('scanStatus').textContent='أدخل عنواناً واحداً على الأقل.';return}
+ if(arr.length>20){$('scanStatus').textContent='الحد الأقصى 20 عنواناً في الدفعة.';return}
+ const btn=$('scanBtn');btn.disabled=true;
+ for(let i=0;i<arr.length;i++){
+  const a=arr[i];$('scanStatus').textContent='فحص '+(i+1)+' من '+arr.length;
+  try{
+   let balance='غير متاح',lastTs=null,txcount='غير متاح',explorer='';
+   if(net==='btc'){
+    if(!validBtc(a))throw Error('عنوان Bitcoin غير صالح');
+    const [info,txs]=await Promise.all([fetch(BTC+'/address/'+a).then(r=>{if(!r.ok)throw Error('API');return r.json()}),fetch(BTC+'/address/'+a+'/txs/chain').then(r=>{if(!r.ok)throw Error('API');return r.json()})]);
+    const c=info.chain_stats||{},m=info.mempool_stats||{};balance=(Number(c.funded_txo_sum||0)+Number(m.funded_txo_sum||0)-Number(c.spent_txo_sum||0)-Number(m.spent_txo_sum||0))/1e8;txcount=Number(c.tx_count||0)+Number(m.tx_count||0);const t=txs.find(x=>x.status?.confirmed&&x.status.block_time);lastTs=t?.status.block_time||null;explorer='https://mempool.space/address/'+a;
+   }else{
+    if(!validEth(a))throw Error('عنوان Ethereum غير صالح');const [nonce,txs]=await Promise.all([rpc('eth_getTransactionCount',[a,'latest']),fetch(BLOCKSCOUT+'/addresses/'+a+'/transactions').then(r=>{if(!r.ok)throw Error('Blockscout API');return r.json()})]);balance=Number(BigInt(await rpc('eth_getBalance',[a,'latest'])))/1e18;txcount=parseInt(nonce,16);const t=txs.items?.[0];lastTs=t?.timestamp?Math.floor(new Date(t.timestamp).getTime()/1000):null;explorer='https://eth.blockscout.com/address/'+a;
+   }
+   const days=lastTs?Math.max(0,Math.floor((Date.now()/1000-lastTs)/86400)):null;
+   scanned.push({address:a,network:net,balance,txcount,lastTs,days,classification:days===null?'لا توجد معاملة حديثة ظاهرة':days>=threshold*1?'خامل حسب الحد':'نشاط ضمن الحد',explorer});
+  }catch(e){scanned.push({address:a,error:e.message})}
+ }
+ const good=scanned.filter(x=>!x.error),sleepers=good.filter(x=>x.days===null||x.days>=threshold);
+ $('scanSummary').textContent='تم فحص '+arr.length+' · نتائج صالحة '+good.length+' · خاملة حسب الحد '+sleepers.length+'.';
+ const rows=$('scanRows');rows.innerHTML='';
+ scanned.forEach(x=>{const d=document.createElement('div');d.className='resultrow';const s=document.createElement('strong');s.textContent=x.address;const sm=document.createElement('small');sm.textContent=x.error?'خطأ: '+x.error:'الرصيد: '+(typeof x.balance==='number'?x.balance.toLocaleString('en-US',{maximumFractionDigits:8})+(x.network==='btc'?' BTC':' ETH'):x.balance)+' · معاملات/nonce: '+x.txcount+' · آخر نشاط: '+(x.days===null?'غير متاح':x.days+' يوم')+' · '+x.classification;d.append(s,sm);if(x.explorer){const l=document.createElement('a');l.href=x.explorer;l.target='_blank';l.rel='noopener';l.textContent='فتح المستكشف ↗';d.append(l)}rows.append(d)});
+ $('scanResult').classList.remove('hidden');$('scanStatus').textContent='اكتمل الفحص. النتائج تخص العناوين المدخلة فقط.';btn.disabled=false;
+});
+$('csvBtn').addEventListener('click',()=>{const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';const lines=[['address','network','balance','tx_count_or_nonce','days_since_last_activity','classification','error'].join(',')];scanned.forEach(x=>lines.push([x.address,x.network,x.balance??'',x.txcount??'',x.days??'',x.classification??'',x.error??''].map(q).join(',')));const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='wallet-hunter-multichain.csv';a.click();URL.revokeObjectURL(u)});
+</script></body></html>
